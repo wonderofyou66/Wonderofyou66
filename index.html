@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Layout</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: black;
+            padding: 5px;
+            text-align: center;
+            color: white;
+        }
+
+        ul.nav {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            background-color: black;
+        }
+
+        ul.nav li { position: relative; }
+
+        ul.nav li a {
+            display: block;
+            color: white;
+            padding: 14px 16px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        ul.nav li a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        ul.nav li ul {
+            display: none;
+            position: absolute;
+            background-color: black;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            top: 100%;
+            left: 0;
+            min-width: 170px;
+            z-index: 1;
+        }
+
+        ul.nav li ul li a { padding: 12px; }
+
+        ul.nav li:hover ul { display: block; }
+
+        .navside {
+            float: left;
+            width: 30%;
+            height: 1000px;
+            background: gray;
+            padding: 20px;
+        }
+
+        .navside ul { list-style: none; padding: 0; }
+
+        .navside ul li a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+            cursor: pointer;
+        }
+
+        .navside ul li a:hover { background: #ddd; }
+
+        article {
+            float: left;
+            width: 70%;
+            padding: 40px;
+            background-color: lightgray;
+            min-height: 1000px;
+        }
+
+        footer {
+            background-color: black;
+            padding: 5px;
+            text-align: center;
+            color: white;
+            clear: both;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SDIHS</h2>
+    <h3 style="font-size:18px;">Santo Domingo Integrated High School</h3>
+</header>
+
+<ul class="nav">
+    <li><a onclick="loadHome()">Home</a></li>
+
+    <li>
+        <a>Activities</a>
+        <ul>
+            <li><a onclick="loadActivity(1)">Activity 1</a></li>
+            <li><a onclick="loadActivity(2)">Activity 2</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a>Assessment</a>
+        <ul>
+            <li><a onclick="loadQuiz(1)">Quiz 1</a></li>
+            <li><a onclick="loadQuiz(2)">Quiz 2</a></li>
+        </ul>
+    </li>
+
+    <li><a onclick="loadContent('4')">Reference</a></li>
+
+    <li>
+        <a>About</a>
+        <ul>
+            <li><a onclick="loadAbout('Pasion')">Pasion</a></li>
+            <li><a onclick="loadAbout('Cole')">Cole</a></li>
+            <li><a onclick="loadAbout('Naling')">Naling</a></li>
+            <li><a onclick="loadAbout('Guillang')">Guillang</a></li>
+<li><a onclick="loadAbout('Delo santos')">Delos Santos</a></li>
+        </ul>
+    </li>
+</ul>
+
+<section class="navside">
+    <ul>
+        <li><a onclick="loadContent('1')">Content</a></li>
+        <li><a onclick="loadContent('2')">Objectives</a></li>
+        <li><a onclick="loadContent('3')">Legal Basis</a></li>
+        <li><a onclick="loadContent('4')">References</a></li>
+    <li>
+            <a href="RPS.html" target="_blank">RPS Game</a>
+        </li>
+</ul>
+</section>
+
+<article id="content">
+    <h2>WELCOME SDIHS!</h2>
+    <p>Batang Santo likas na Mabait, Matalino, at Aktibo!</p>
+</article>
+
+<footer>
+    &copy; Fourth Year Students 2025–2026
+</footer>
+
+<script>
+function loadHome() {
+    document.getElementById("content").innerHTML = `
+<h2>MISSION:</h2>
+<p>
+To promote the right of every Filipino to quality, equitable, culture-based,
+and complete basic education where students learn in a child-friendly,
+gender-sensitive, safe, and motivating environment.
+</p>
+
+<h2>VISION:</h2>
+<p>
+We dream of Filipinos who passionately love their country and whose values and
+competencies enable them to realize their full potential and contribute
+meaningfully to building the nation.
+</p>
+
+<h2>CORE VALUES:</h2>
+<p>
+MAKA-DIYOS<br>
+MAKA-TAO<br>
+MAKA-KALIKASAN<br>
+MAKA-BANSA
+</p>
+`;
+}
+
+function loadActivity(num) {
+    if (num === 1) {
+        document.getElementById("content").innerHTML = `
+<h2>ACTIVITY 1: Game Logic Analysis</h2>
+<p>
+Analyze how Rock Paper Scissors works and explain winning and losing conditions
+using if-else logic.
+</p>
+<b>Task:</b> Explain win, lose, and draw conditions.
+`;
+    } else {
+        document.getElementById("content").innerHTML = `
+<h2>ACTIVITY 2: ICT Question Design</h2>
+<p>
+Create ICT-related questions that will appear when the player loses.
+</p>
+<b>Task:</b> Create at least 5 questions.
+`;
+    }
+}
+
+function loadQuiz(num) {
+    if (num === 1) {
+        document.getElementById("content").innerHTML = `
+<h2>QUIZ 1</h2>
+<ol>
+<li>What does HTML stand for?</li>
+<li>Which tag is used to insert JavaScript?</li>
+<li>What language is used for styling web pages?</li>
+<li>What symbol is used for JS single-line comments?</li>
+<li>What does CSS stand for?</li>
+</ol>
+`;
+    } else {
+        document.getElementById("content").innerHTML = `
+<h2>QUIZ 2</h2>
+<ol>
+<li>Which tag creates a hyperlink?</li>
+<li>What JS keyword declares a variable?</li>
+<li>Which CSS property changes text color?</li>
+<li>What is JS file extension?</li>
+<li>Which tag displays images?</li>
+</ol>
+`;
+    }
+}
+
+function loadAbout(name) {
+
+    const profiles = {
+        "Cole": {
+            fullname: "Denzil Matthew Cole",
+            address: "House",
+            fb: "https://www.facebook.com/share/1Czp2ULYN8/"
+        },
+        "Naling": {
+            fullname: "John Rey Naling",
+            address: "Sitio Muzon, Puting Kahoy, Silang, Cavite",
+            fb: "https://www.facebook.com/share/1H7fAen53t/"
+        },
+        "Pasion": {
+            fullname: "Elijah Alrey Pasion",
+            address: "Bahay nila",
+            fb: "https://www.facebook.com/share/17RohyXP2o/"
+        },
+        "Guillang": {
+            fullname: "Shyla Guillang",
+            address: "Ewan",
+            fb: "https://www.facebook.com/shyla.guillang"
+        }, 
+        "Delo santos": {
+            fullname: "Ronald Delos Santos",
+            address: "bahay sa carmen",
+            fb: "https://www.facebook.com/share/1SfwRiNL2P/"
+        }
+    };
+
+    const person = profiles[name];
+
+    document.getElementById("content").innerHTML = `
+<h2>ABOUT THE DEVELOPER</h2>
+<p>
+<b>Name:</b>
+<a href="${person.fb}" target="_blank">${person.fullname}</a><br><br>
+<b>Address:</b> ${person.address}
+</p>
+`;
+}
+
+function loadContent(section) {
+    const content = document.getElementById("content");
+
+    if (section === '1') {
+        content.innerHTML = `
+<h2>CONTENT</h2>
+<p> TITLE: <br> Game On, Code On: A Study on AI-Enhanced Gamification for ICT Reviewer Development. </p> 
+
+<p> EXPECTED OUTPUT <br> An entertaining reviewer for students. It's a website where ICT/IT students can review coding concepts, but with a twist: it's a game — rock, paper, scissors, where the human plays against a system-based AI. The human clicks on their choice (rock, paper, scissors) at the same time as the AI makes its choice. This is where the review or learning begins: if the human wins by defeating the AI, they simply win. However, if the human loses, a question will pop up for them; it will either be multiple-choice or identification. The questions will only be about ICT or coding. Every time the answer is wrong, there will be an animation of an explosion. </p>`;
+    }
+    else if (section === '2') {
+        content.innerHTML = `
+<h2>OBJECTIVES</h2>
+<p><b>Objectives:</b><br>  
+1. To apply basic HTML, CSS, and JavaScript skills in creating an interactive  
+Rock Paper Scissors game.<br><br>  
+  
+2. To enhance the learning and problem-solving skills of Grade 10 students  
+through ICT-based quiz questions.<br><br>  
+  
+3. To promote interest and engagement in ICT and programming using a  
+game-based learning approach.  
+</p>  
+  
+<p><b>Target:</b><br>  
+ICT Students<br>  
+IT Students  
+</p>  `;
+    }
+    else if (section === '3') {
+        content.innerHTML = `
+<h2>LEGAL BASIS</h2>
+ <p> Legal Basis: <br>
+This project is based on Republic Act No. 10533 (Enhanced Basic Education Act of 2013) and DepEd policies promoting ICT education. It is a Grade 10 student-made project that applies basic programming skills and complies with the Data Privacy Act and Intellectual Property Code of the Philippines. </p>`;
+    }
+    else if (section === '4') {
+        content.innerHTML = `
+<h2>REFERENCES</h2>
+<p> Rhodora Manalo - <br> Assessments/Outputs for ICT Students <br><br>
+
+We did the rest - <br>
+The idea of ROCK PAPER SCISSORS is came from our group to make a fun reviewer not just only reading, also when did u lose one question is going to pop up that also our idea.  </p>`;
+    }
+}
+</script>
+
+</body>
+</html>
